@@ -33,12 +33,19 @@ LINE Messaging API を使って、公式の6個制限を超えるリッチメニ
 2. リッチメニュー画像（2500×1686px）を `richmenu_image.png` として保存
 
 ### 実行（PowerShell）
-1. `setup_richmenu.ps1` を開く
-2. `YOUR_CHANNEL_ACCESS_TOKEN_HERE` を実際のトークンに置き換える
-3. PowerShellで実行：
+⚠️ トークン（LINEの合鍵）は**ファイルに書かないでください**。GitHubに載ると誰でも見られてしまいます。
+実行する前に、同じPowerShellの画面で「環境変数」としてトークンを設定します（画面を閉じると消えます）。
+
+1. LINE Developers > Messaging API設定 > 「チャネルアクセストークン（長期）」をコピー
+2. PowerShellで次を実行（`"..."` の中にトークンを貼り付け）：
+   ```powershell
+   $env:LINE_CHANNEL_ACCESS_TOKEN = "ここにトークンを貼り付け"
+   ```
+3. 続けて実行：
    ```powershell
    .\setup_richmenu.ps1
    ```
+   Node.js版（`setup_richmenu.js` / `manage_richmenu.js` / `switch_richmenu.js`）も同じ画面で `node ファイル名` で実行できます。
 
 ## 将来の拡張予定（10ボタン）
 

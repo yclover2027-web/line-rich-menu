@@ -1,6 +1,13 @@
 // リッチメニュー状態確認 & 古いメニュー削除ツール
 const https = require('https');
-const TOKEN = "FZi49uBEagts6XA1ewmpt5NBsmHiVi9firJ8q8/tLnqFXJ7d2h9qsk9SwTIKp2hN/nm4p0QwkvwmY23KbRh9AEnJMbdGXPOv/PEWPUjijZfF3iN6X104vF2jF6jEIQ9/HwODqKz+9YOBmKtNimsyEwdB04t89/1O/w1cDnyilFU=";
+// LINEの合鍵（チャネルアクセストークン）はファイルに書かず、実行前にPowerShellで設定した
+// 環境変数 LINE_CHANNEL_ACCESS_TOKEN から読み込みます（GitHubで誰でも見られてしまうのを防ぐため）。
+// 設定例: $env:LINE_CHANNEL_ACCESS_TOKEN = "（LINE Developersで発行したトークン）"
+const TOKEN = process.env.LINE_CHANNEL_ACCESS_TOKEN;
+if (!TOKEN) {
+  console.error('環境変数 LINE_CHANNEL_ACCESS_TOKEN が設定されていません。README.md の手順を確認してください。');
+  process.exit(1);
+}
 
 function req(method, path) {
   return new Promise((resolve, reject) => {
